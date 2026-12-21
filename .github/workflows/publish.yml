@@ -1,0 +1,82 @@
+# Publica la web en GitHub Pages cada vez que se sube algo a main.
+# La web junta la portada (landing/) y los dos proyectos de Jupyter Book,
+# cada uno en su ruta: /pt-mzq/ y /en-esw/. Los PDF de cada proyecto
+# se copian además a /<proyecto>/pdf/, con un nombre estable para poder enlazarlos.
+
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  BOOKS: pt-mzq en-esw
+  TYPST_VERSION: 0.15.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: astral-sh/setup-uv@v10
+
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: ${{ env.TYPST_VERSION }}
+
+      - name: Install Jupyter Book
+        run: uv sync --locked
+
+      - name: Build websites and PDFs
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          for book in $BOOKS; do
+            echo "::group::$book"
+            (cd "$book" && BASE_URL="$BASE_PATH/$book" uv run jupyter book build --html --pdf)
+            echo "::endgroup::"
+          done
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp landing/index.html _site/
+          for book in $BOOKS; do
+            cp -r "$book/_build/html" "_site/$book"
+            if compgen -G "$book/_build/exports/*.pdf" > /dev/null; then
+              mkdir -p "_site/$book/pdf"
+              cp "$book"/_build/exports/*.pdf "_site/$book/pdf/"
+            fi
+          done
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

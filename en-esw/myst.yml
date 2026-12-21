@@ -1,0 +1,13 @@
+version: 1
+project:
+  title: SIRH help materials
+  toc:
+    - file: index.md
+site:
+  template: book-theme
+  options:
+    # Título de la cabecera; enlaza a la portada común de la web (landing/).
+    logo_text: SIRH · Help materials
+    logo_url: https://icarto.github.io/sirh-user-doc/
+    # Las direcciones de la web mantienen las carpetas (p. ej. /how-to/portal/...).
+    folders: true

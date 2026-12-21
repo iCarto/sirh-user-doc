@@ -1,0 +1,18 @@
+# Jupyter Book build output
+_build/
+
+# Credentials
+.env
+
+# Python
+.venv/
+__pycache__/
+
+# Node
+node_modules/
+
+# Personal instructions for Claude Code (each person keeps their own; shared rules live in AGENTS.md)
+CLAUDE.md
+
+# Editor settings (personal)
+.vscode/

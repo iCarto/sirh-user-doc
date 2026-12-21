@@ -1,0 +1,24 @@
+version: 1
+project:
+  title: Materiais de ajuda do SIRH e do Portal do Utente
+  toc:
+    - file: index.md
+  numbering:
+    figure:
+      template: Figura %s
+  exports:
+    # Prueba de PDF con Typst; cuando existan las guías, habrá una entrada por guía.
+    - id: pdf-index
+      format: typst
+      template: templates/sirh-book
+      output: _build/exports/materiais-de-ajuda.pdf
+      articles:
+        - index.md
+site:
+  template: book-theme
+  options:
+    # Título de la cabecera; enlaza a la portada común de la web (landing/).
+    logo_text: SIRH · Materiais de ajuda
+    logo_url: https://icarto.github.io/sirh-user-doc/
+    # Las direcciones de la web mantienen las carpetas (p. ej. /how-to/portal/...).
+    folders: true

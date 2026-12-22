@@ -28,6 +28,8 @@ Para la etiqueta exacta de un botón o campo, busca su texto en inglés en el `.
 | Utente                                            | water user                             | utente                                                     | usuario de agua, titular, wateruser                                              |
 | Usuario (de la aplicación)                        | user                                   | utilizador (nunca «usuario» ni «usuário»)                  | —                                                                                |
 | Usuario del Portal                                | —                                      | utilizador do Portal do Utente                             | usuario OV, cuenta OV, cuenta SCP                                                |
+| Gestor de usuarios (de la ARA)                    | user manager (pendiente de confirmar)  | gestor de utilizadores (da ARA)                            | administrador de la ARA, administrador, admin                                    |
+| Área de administración de SIRH (Django Admin)     | SIRH administration (pendiente de confirmar) | área de administração do SIRH                        | Django Admin, admin, gestión, backoffice                                         |
 | Institución                                       | JRBA                                   | ARA                                                        | interno, equipo interno, tramitador                                              |
 | Unidad descentralizada                            | decentralized unit                     | DGB                                                        | DU                                                                               |
 | Explotación                                       | operation area                         | exploração                                                 | área de explotación, área de exploração                                          |
@@ -55,6 +57,7 @@ Para la etiqueta exacta de un botón o campo, busca su texto en inglés en el `.
 - **Communication / comunicação** es el término genérico para cualquier comunicación, sea solicitud o requerimiento. La forma larga **external communication / comunicação externa** se usa cuando se habla de ella fuera de su propio contexto (por ejemplo, avisos en la ficha de un procedimiento); la forma corta, cuando el contexto ya es la propia comunicación (diálogos, detalle).
 - **Applicant / requerente** designa siempre al externo (DGB o utente), tanto si inicia la comunicación (solicitud) como si recibe un requerimiento.
 - **Utilizador** es quien usa una aplicación (SIRH o Portal). No confundir con **utente**, el usuario de agua.
+- **Gestor de utilizadores** es quien gestiona las cuentas en la gestión de SIRH. No se le llama «administrador», para no confundirlo con el rol `administration`.
 - **Portal do Utente** es el nombre del Portal en los materiales de Mozambique. En los materiales en inglés no se menciona, porque Eswatini no tiene Portal.
 
 ### Ortografía portuguesa
@@ -95,10 +98,16 @@ Para la etiqueta exacta de un botón o campo, busca su texto en inglés en el `.
 - **En la interfaz (en / pt):** user / utilizador. En portugués siempre **utilizador**, nunca «usuario» ni «usuário».
 - **No confundir con:** utente o usuario de agua (pt «utente» o «utente de água», en «water user»).
 
+#### Gestor de usuarios
+
+- **Qué es:** usuario de la institución con acceso a la gestión de SIRH (el Django Admin) y permisos sobre los usuarios. Da de alta, modifica y desactiva las cuentas del resto de su equipo y les asigna sus roles. Suele haber uno por ARA. El acceso y los permisos se los da el equipo de desarrollo.
+- **En los materiales (en / pt):** user manager (pendiente de confirmar) / gestor de utilizadores; con la institución, «gestor de utilizadores da ARA».
+- **No confundir con:** el rol `administration`, que da todos los permisos en la aplicación pero ninguno en la gestión. Un usuario puede tener uno sin el otro.
+
 #### Institución
 
 - **Qué es:** el personal de la autoridad de aguas que tramita en SIRH. Gestiona los procedimientos y envía los requerimientos.
-- **En los materiales:** ARA en Mozambique y JRBA en Eswatini. Los administradores y superusuarios son siempre personal de la institución.
+- **En los materiales:** ARA en Mozambique y JRBA en Eswatini. Los gestores de usuarios son siempre personal de la institución.
 - **No confundir con:** unidad descentralizada, que en las comunicaciones actúa como externo.
 
 #### ARA (Administração Regional de Águas)
@@ -134,6 +143,8 @@ Para la etiqueta exacta de un botón o campo, busca su texto en inglés en el `.
 #### Django Admin
 
 - **Qué es:** herramienta de administración de cada aplicación. Hay dos distintos, cada uno con su dirección y sus credenciales: el de SIRH (usuarios de SIRH) y el del Portal (usuarios del Portal, con correo de activación).
+- **En los materiales (en / pt):** el de SIRH es la **SIRH administration** (pendiente de confirmar) / **área de administração do SIRH**. La primera vez que se menciona en un how-to se añade el título que muestra la pantalla: «SIRH - Administration». En los materiales no se dice «Django Admin».
+- **En `docs/users`:** la gestión.
 
 ### Datos y gestiones
 

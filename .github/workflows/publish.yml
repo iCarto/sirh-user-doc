@@ -1,6 +1,6 @@
 # Publica la web en GitHub Pages cada vez que se sube algo a main.
 # La web junta la portada (landing/) y los dos proyectos de Jupyter Book,
-# cada uno en su ruta: /pt-mzq/ y /en-esw/. Los PDF de cada proyecto
+# cada uno en su ruta: /pt-mz/ y /en-sz/. Los PDF de cada proyecto
 # se copian además a /<proyecto>/pdf/, con un nombre estable para poder enlazarlos.
 
 name: Publish website
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BOOKS: pt-mzq en-esw
+  BOOKS: pt-mz en-sz
   TYPST_VERSION: 0.15.1
 
 jobs:

@@ -3,7 +3,7 @@
 Este glosario sirve para escribir los materiales de ayuda con los mismos términos que muestra la interfaz de SIRH y del Portal do Utente, y para entender qué significa cada concepto antes de explicarlo.
 
 - **Definiciones:** en español, el idioma de trabajo del equipo.
-- **Términos de la interfaz:** en inglés para `en-esw/` (Eswatini) y en portugués para `pt-mzq/` (Mozambique).
+- **Términos de la interfaz:** en inglés para `en-sz/` (Eswatini) y en portugués para `pt-mz/` (Mozambique).
 - **Origen:** adaptado de `docs/glossary.md` del repo `sirh` (versión del 13/11/2026, commit `686923276`). Se han quitado las referencias al código y a la API, y se han añadido las reglas de redacción que afectan a los materiales.
 - **Mantenimiento:** si cambia el glosario de `sirh`, se revisa este. Si un término de la interfaz cambia, manda lo que dicen los catálogos de traducción (`.po`) de los repos de código.
 
@@ -21,7 +21,7 @@ Para la etiqueta exacta de un botón o campo, busca su texto en inglés en el `.
 
 ## Términos por idioma
 
-| Concepto (es)                                     | Inglés (`en-esw/`)                     | Portugués (`pt-mzq/`)                                      | Sinónimos que no se usan en los materiales                                       |
+| Concepto (es)                                     | Inglés (`en-sz/`)                      | Portugués (`pt-mz/`)                                       | Sinónimos que no se usan en los materiales                                       |
 | ------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | SIRH                                              | SIRH                                   | SIRH                                                       | núcleo SIRH, backoffice                                                          |
 | Portal do Utente (Oficina Virtual)                | — (no existe en Eswatini)              | Portal do Utente                                           | Oficina Virtual, OV, Customer Portal, SCP, PU                                    |

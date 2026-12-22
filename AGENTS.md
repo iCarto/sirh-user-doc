@@ -22,8 +22,8 @@ Este repositorio contiene los materiales de ayuda para usuarios de SIRH y de la 
 
 ## Idiomas
 
-- `pt-mzq/`: materiales de Mozambique, en portugués (SIRH y Portal do Utente).
-- `en-esw/`: materiales de Eswatini, en inglés (solo SIRH; Eswatini no tiene Portal todavía).
+- `pt-mz/`: materiales de Mozambique, en portugués (SIRH y Portal do Utente).
+- `en-sz/`: materiales de Eswatini, en inglés (solo SIRH; Eswatini no tiene Portal todavía).
 - Los nombres de carpetas y ficheros van en inglés.
 - La terminología sale de `glossary.md`, en la raíz de este repo. Para la etiqueta exacta de un botón o campo, manda el `.po` del repo de código correspondiente.
 
@@ -36,8 +36,8 @@ captures/         guiones de captura con Playwright
   common/         funciones compartidas por los guiones
   config/         configuración por entorno (staging-arasul, staging-esw)
   scripts/        un guion por how-to
-pt-mzq/           proyecto Jupyter Book de Mozambique
-en-esw/           proyecto Jupyter Book de Eswatini
+pt-mz/            proyecto Jupyter Book de Mozambique
+en-sz/            proyecto Jupyter Book de Eswatini
 landing/          portada de la web, con enlaces a los dos proyectos
 .github/workflows/ publicación en GitHub Pages al subir a main
 ```

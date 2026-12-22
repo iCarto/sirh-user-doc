@@ -3,17 +3,20 @@ project:
   title: Materiais de ajuda do SIRH e do Portal do Utente
   toc:
     - file: index.md
+    - title: Utilizadores
+      children:
+        - file: how-to/users/create-dgb-user.md
   numbering:
     figure:
       template: Figura %s
   exports:
-    # Prueba de PDF con Typst; cuando existan las guías, habrá una entrada por guía.
-    - id: pdf-index
+    # Un PDF por guía; mientras no hay guías, el del how-to del piloto.
+    - id: pdf-create-dgb-user
       format: typst
       template: templates/sirh-book
-      output: _build/exports/materiais-de-ajuda.pdf
+      output: _build/exports/create-dgb-user.pdf
       articles:
-        - index.md
+        - how-to/users/create-dgb-user.md
 site:
   template: book-theme
   options:

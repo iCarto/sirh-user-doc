@@ -11,8 +11,10 @@ MASK_COLOR = "#d5dae0"
 class Shooter:
     """Guarda las capturas de una tarea en <idioma-país>/images/<área>/<tarea>-<nombre>.png.
 
-    En cada captura tapa lo que la aplicación pide tapar siempre (environments.APPS),
-    más lo que se le pase en mask.
+    En cada captura aplica el estilo de captura de la aplicación (capture_css, que
+    quita lo que no debe salir nunca) y tapa lo que la aplicación pide tapar siempre
+    (always_mask), más lo que se le pase en mask. El estilo solo vale mientras se
+    hace la captura: la página no cambia.
     """
 
     def __init__(self, locale: str, app: str, area: str, task: str) -> None:
@@ -25,7 +27,13 @@ class Shooter:
     def __call__(self, page: Page, name: str, *, target=None, mask=()) -> None:
         path = self.dir / f"{self.task}-{name}.png"
         masks = [page.locator(s) for s in self.app.always_mask] + list(mask)
-        (target or page).screenshot(path=path, mask=masks, mask_color=MASK_COLOR, animations="disabled")
+        (target or page).screenshot(
+            path=path,
+            mask=masks,
+            mask_color=MASK_COLOR,
+            style=self.app.capture_css or None,
+            animations="disabled",
+        )
         print(f"  {path.relative_to(REPO_ROOT)}")
 
 

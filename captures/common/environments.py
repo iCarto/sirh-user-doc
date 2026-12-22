@@ -24,6 +24,9 @@ class App:
     submit: str
     # Lo que se tapa en todas las capturas de la aplicación (p. ej. la cuenta con la que se entra).
     always_mask: tuple[str, ...] = ()
+    # Estilo que se aplica solo mientras se hace cada captura, para quitar lo que no
+    # debe salir nunca sin dejar hueco (p. ej. el hero rojo de staging).
+    capture_css: str = ""
 
 
 APPS: dict[str, App] = {
@@ -31,9 +34,19 @@ APPS: dict[str, App] = {
         title="SIRH",
         login_kind="spa",
         login_path="login",
-        user_field="#username",
+        # El campo se llama #username en pt-mz y #userName en en-sz.
+        user_field="#username, #userName",
         password_field="#passwordInput",
         submit="button[type=submit]",
+        # En staging, la cabecera lleva un hero rojo con el nombre de la aplicación y
+        # el logo de la institución; no sale en los materiales. Se quita el hero y se
+        # encogen a la altura del menú (64 px) los huecos que la página reserva para
+        # la cabecera fija, que contaban con él. Las versiones nuevas los marcan con
+        # data-layout; las anteriores (en-sz, a finales de 2026), con role.
+        capture_css="""
+            [data-layout="header-hero"], [role="hero"] { display: none !important; }
+            [data-layout="drawer-header"], [role="drawer-header"] { min-height: 64px !important; }
+        """,
     ),
     "sirh-admin": App(
         title="Panel de gestión de SIRH",

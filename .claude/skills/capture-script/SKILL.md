@@ -47,6 +47,7 @@ Obtener las capturas de un how-to con un guion reproducible: crea sus propios da
    - Contraseñas de ejemplo generadas en el guion, nunca fijas.
 4. **Tapa los datos reales** en cada captura:
    - Lo que la aplicación tapa siempre ya lo hace `Shooter` (`always_mask` en `environments.py`).
+   - Lo que se quita siempre, también: en SIRH, el hero de staging (fondo rojo y logo de la institución), con `capture_css`. No lo tapes ni lo recortes en el guion.
    - En SIRH y en los paneles de gestión: los datos de otras personas (nombres, NUIT, correos, teléfonos). En listados, `hide_text()` sobre las celdas; en zonas pequeñas, `mask=`.
    - En el Portal: solo el NUIT (tax number) de la cuenta, donde aparezca.
 5. **Encuadra cada captura** en lo que el paso necesita. Si la pantalla tiene partes que no vienen al caso, captura solo el elemento (`target=`).

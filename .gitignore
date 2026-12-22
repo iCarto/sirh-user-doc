@@ -16,3 +16,7 @@ CLAUDE.md
 
 # Editor settings (personal)
 .vscode/
+
+# Capture sessions and raw codegen recordings (contain staging URL, cookies or typed data)
+captures/.auth/
+captures/recordings/

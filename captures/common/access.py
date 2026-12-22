@@ -9,7 +9,7 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 from playwright.sync_api import Browser, Page, expect
 
@@ -62,6 +62,19 @@ def missing_vars(locale: str, app: str, env: dict[str, str] | None = None) -> li
     return [prefix + n for n in ("URL", "USER", "PASSWORD") if not env.get(prefix + n)]
 
 
+def base_url(url: str, app: App) -> str:
+    """Dirección de la pantalla principal, aunque en el .env se haya puesto la de entrada.
+
+    Es fácil copiar del navegador la dirección de la pantalla de entrada
+    (…/login, …/gestion/login/?next=/gestion/). Si se usara tal cual, los guiones
+    volverían a esa pantalla al empezar, aunque la sesión ya estuviera iniciada.
+    """
+    url = urlsplit(url)._replace(query="", fragment="").geturl()
+    url = url if url.endswith("/") else url + "/"
+    login = app.login_path.strip("/") + "/"
+    return url.removesuffix(login) if url.endswith("/" + login) else url
+
+
 def target(locale: str, app: str) -> Target:
     """Datos de acceso a una aplicación. Para con un mensaje si falta algo en el .env."""
     locale = check(locale, app)
@@ -73,12 +86,11 @@ def target(locale: str, app: str) -> Target:
             "Copia los que falten de .env.example y rellénalos."
         )
     prefix = env_prefix(locale, app)
-    url = env[prefix + "URL"]
     return Target(
         locale=locale,
         app_key=app,
         app=APPS[app],
-        url=url if url.endswith("/") else url + "/",
+        url=base_url(env[prefix + "URL"], APPS[app]),
         user=env[prefix + "USER"],
         password=env[prefix + "PASSWORD"],
     )
